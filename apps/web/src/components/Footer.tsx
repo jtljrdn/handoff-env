@@ -1,69 +1,142 @@
-import { Heart } from "lucide-react"
+import { Link } from '@tanstack/react-router'
+import { Logo } from '#/components/Logo.tsx'
+
+const linkClass =
+  'text-sm text-[var(--h-text-3)] transition-colors hover:text-[var(--h-text)]'
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-[var(--h-border)] px-4 py-10">
-      <div className="page-wrap flex flex-col items-center justify-between gap-6 sm:flex-row">
-        <div className="flex items-center gap-2.5">
-          <svg
-            viewBox="0 0 20 20"
-            width="14"
-            height="14"
-            aria-hidden="true"
-          >
-            <rect
-              x="0"
-              y="3"
-              width="11"
-              height="13"
-              rx="2.5"
-              fill="var(--h-text-3)"
-              opacity="0.45"
-            />
-            <rect
-              x="5"
-              y="5"
-              width="11"
-              height="13"
-              rx="2.5"
-              fill="var(--h-text-3)"
-            />
-          </svg>
-          <span className="text-sm text-[var(--h-text-3)]">
+    <footer className="border-t border-[var(--h-border)] px-4 pt-16 pb-10 sm:pt-20">
+      <div className="page-wrap">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div className="flex flex-col gap-4">
+            <Link to="/">
+              <Logo />
+            </Link>
+            <p className="max-w-xs text-sm leading-relaxed text-[var(--h-text-3)]">
+              End-to-end encrypted environment variables for your whole team.
+              Push, pull, and share secrets without leaving the terminal.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--h-text)]">
+              Product
+            </h3>
+            <ul className="flex flex-col gap-3">
+              <li>
+                <Link to="/pricing" className={linkClass}>
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/docs/$"
+                  params={{ _splat: 'cli/overview' }}
+                  className={linkClass}
+                >
+                  CLI
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/docs/$"
+                  params={{ _splat: 'ci-cd/overview' }}
+                  className={linkClass}
+                >
+                  CI/CD
+                </Link>
+              </li>
+              <li>
+                <Link to="/sign-in" search={{}} className={linkClass}>
+                  Sign in
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--h-text)]">
+              Resources
+            </h3>
+            <ul className="flex flex-col gap-3">
+              <li>
+                <Link
+                  to="/docs/$"
+                  params={{ _splat: 'introduction' }}
+                  className={linkClass}
+                >
+                  Docs
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/docs/$"
+                  params={{ _splat: 'getting-started/installation' }}
+                  className={linkClass}
+                >
+                  Installation
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/docs/$"
+                  params={{ _splat: 'security/model' }}
+                  className={linkClass}
+                >
+                  Security model
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jtljrdn/handoff-env"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={linkClass}
+                >
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--h-text)]">
+              Company
+            </h3>
+            <ul className="flex flex-col gap-3">
+              <li>
+                <Link to="/about" className={linkClass}>
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link to="/security" className={linkClass}>
+                  Security
+                </Link>
+              </li>
+              <li>
+                <Link to="/request-access" className={linkClass}>
+                  Request access
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-[var(--h-border)] pt-8 sm:flex-row">
+          <p className="text-sm text-[var(--h-text-3)]">
             &copy; {year} Handoff
-          </span>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <p className="text-sm text-[var(--h-text-3)]">Made with ♥ by <a href="https://jtlee.dev" target="_blank" rel="noreferrer" className="text-[var(--h-accent)] underline-offset-4 hover:underline">Jordan Lee</a></p>
-        </div>
-        <div className="flex items-center gap-6 text-sm">
+          </p>
           <a
-            href="/security"
-            className="text-[var(--h-text-3)] transition-colors hover:text-[var(--h-text)]"
-          >
-            Security
-          </a>
-          {/* <a
-            href="/privacy"
-            className="text-[var(--h-text-3)] transition-colors hover:text-[var(--h-text)]"
-          >
-            Privacy
-          </a>
-          <a
-            href="/terms"
-            className="text-[var(--h-text-3)] transition-colors hover:text-[var(--h-text)]"
-          >
-            Terms
-          </a> */}
-          <a
-            href="https://github.com/jtljrdn/handoff-env"
+            href="https://github.com/hollissoftware"
             target="_blank"
             rel="noreferrer"
-            className="text-[var(--h-text-3)] transition-colors hover:text-[var(--h-text)]"
+            className="text-sm text-[var(--h-text-3)] transition-colors hover:text-[var(--h-text)]"
           >
-            GitHub
+            The Hollis Software Co.
           </a>
         </div>
       </div>
