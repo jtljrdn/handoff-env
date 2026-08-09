@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { Logo } from '#/components/Logo.tsx'
+import { GitHubLogo } from '#/components/tool-logos'
+import { REPO_SLUG, REPO_URL } from '#/lib/site'
 
 const linkClass =
-  'text-sm text-[var(--h-text-3)] transition-colors hover:text-[var(--h-text)]'
+  'text-sm text-[var(--h-text-2)] transition-colors hover:text-[var(--h-text)]'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -15,7 +17,7 @@ export default function Footer() {
             <Link to="/">
               <Logo />
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-[var(--h-text-3)]">
+            <p className="max-w-xs text-sm leading-relaxed text-[var(--h-text-2)]">
               End-to-end encrypted environment variables for your whole team.
               Push, pull, and share secrets without leaving the terminal.
             </p>
@@ -91,11 +93,12 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://github.com/jtljrdn/handoff-env"
+                  href={REPO_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className={linkClass}
+                  className={`${linkClass} inline-flex items-center gap-1.5`}
                 >
+                  <GitHubLogo className="size-3.5" />
                   GitHub
                 </a>
               </li>
@@ -126,15 +129,26 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-[var(--h-border)] pt-8 sm:flex-row">
-          <p className="text-sm text-[var(--h-text-3)]">
-            &copy; {year} Handoff
-          </p>
+        <div className="mt-16 flex flex-col items-center gap-4 border-t border-[var(--h-border)] pt-8 sm:flex-row sm:justify-between">
+          <div className="flex flex-col items-center gap-x-5 gap-y-2 sm:flex-row">
+            <p className="text-sm text-[var(--h-text-2)]">
+              &copy; {year} Handoff
+            </p>
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-[var(--h-text-2)] transition-colors hover:text-[var(--h-text)]"
+            >
+              <GitHubLogo className="size-4" />
+              <span className="font-mono">{REPO_SLUG}</span>
+            </a>
+          </div>
           <a
             href="https://github.com/hollissoftware"
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-[var(--h-text-3)] transition-colors hover:text-[var(--h-text)]"
+            className="text-sm text-[var(--h-text-2)] transition-colors hover:text-[var(--h-text)]"
           >
             The Hollis Software Co.
           </a>
