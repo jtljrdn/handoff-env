@@ -5,7 +5,7 @@ Production and staging deployment for handoff-env.
 **Stack:** Ubuntu 24.04 VPS · Bun · TanStack Start (SSR) · Caddy · systemd · Supabase Postgres
 **Hostnames:** `www.gethandoff.dev` (marketing), `app.gethandoff.dev` (product), `dev.gethandoff.dev` (staging)
 **Prod strategy:** Two systemd slots (3001/3002) load-balanced by Caddy with active healthchecks. Deploys flip the idle slot, then drain the active one. Zero-downtime.
-**Staging strategy:** Single systemd unit on port 3003. Tracks the `dev` branch. Auto-deploys on push to `dev`. Brief 502s during restart are acceptable.
+**Staging strategy:** Single systemd unit on port 3003. Auto-deploys whichever PR into `main` pushed most recently. Brief 502s during restart are acceptable.
 
 ## Files
 
@@ -55,11 +55,13 @@ sudo systemctl restart handoff-web@3001 handoff-web@3002
 
 ## Staging (dev.gethandoff.dev)
 
-A single-slot staging environment runs on port 3003 from a parallel tree at `/srv/handoff-env/staging/`. It builds from the `dev` branch and reads `/srv/handoff-env/shared/.env.staging`.
+A single-slot staging environment runs on port 3003 from a parallel tree at `/srv/handoff-env/staging/`. It reads `/srv/handoff-env/shared/.env.staging`.
 
 ### Trigger
 
-Pushes to `dev` run `.github/workflows/deploy-staging.yml`, which SSHes to the VPS and runs `deploy-staging.sh`.
+Opening or pushing to a PR that targets `main` runs `.github/workflows/deploy-staging.yml`, which SSHes to the VPS and runs `deploy-staging.sh` with `STAGING_REF=refs/pull/<n>/head`.
+
+There is **one** staging slot, so PRs share it: the most recent push wins, and merging a PR does not put `main` back on staging. Use the workflow's `Run workflow` button with `ref: main` to reclaim it. Fork PRs are skipped, because staging builds the PR's code on the VPS with staging secrets.
 
 ### Environment variables
 
@@ -89,8 +91,10 @@ Add an A record `dev.gethandoff.dev` pointing to the VPS IP. Caddy will obtain a
 ### Manual staging deploy
 
 ```bash
-ssh deploy@<vps> /srv/handoff-env/bin/deploy-staging.sh
+ssh deploy@<vps> STAGING_REF=refs/pull/42/head /srv/handoff-env/bin/deploy-staging.sh
 ```
+
+`STAGING_REF` defaults to `main` and accepts any ref: a branch name, a tag, or a PR head.
 
 ### Staging rollback
 
