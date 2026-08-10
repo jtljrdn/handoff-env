@@ -7,8 +7,7 @@ import { lockVault } from '#/lib/vault/store'
 import { Button } from '#/components/ui/button'
 import { Logo } from '#/components/Logo.tsx'
 import ThemeToggle from '#/components/ThemeToggle'
-import { GitHubLogo } from '#/components/tool-logos'
-import { REPO_URL } from '#/lib/site'
+import GitHubStarButton from '#/components/GitHubStarButton'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,7 +21,11 @@ import {
 // doesn't fight the scroll direction.
 const HEADER_PARK_Y = 120
 
-export default function Header() {
+interface HeaderProps {
+  stars: number | null
+}
+
+export default function Header({ stars }: HeaderProps) {
   const router = useRouter()
   const { data: session, isPending } = authClient.useSession()
   const activeOrg = authClient.useActiveOrganization()
@@ -76,17 +79,7 @@ export default function Header() {
             className="mx-1.5 hidden h-4 w-px bg-[var(--h-border)] sm:block"
           />
 
-          <Button
-            variant="outline"
-            size="sm"
-            asChild
-            className="hidden rounded-full sm:inline-flex"
-          >
-            <a href={REPO_URL} target="_blank" rel="noreferrer">
-              <GitHubLogo className="size-3.5" />
-              Star
-            </a>
-          </Button>
+          <GitHubStarButton stars={stars} className="hidden sm:inline-flex" />
           <ThemeToggle />
 
           <span
