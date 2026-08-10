@@ -48,7 +48,7 @@ export function renderInviteEmail(input: {
     heading: "You're in.",
     bodyHtml:
       paragraph(
-        "Handoff is invite-only right now. Someone on the team thought you'd be a good fit, so here you are.",
+        "Someone on the team thought you'd be a good fit for Handoff, so here you are.",
       ) +
       noteHtml +
       inviteCta(input.signInUrl) +

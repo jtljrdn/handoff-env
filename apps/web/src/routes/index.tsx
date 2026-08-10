@@ -75,7 +75,9 @@ function HeroSection() {
               style={{ animationDelay: '220ms' }}
             >
               <Button size="lg" asChild>
-                <Link to="/request-access">Request access</Link>
+                <Link to="/sign-in" search={{}}>
+                  Get started free
+                </Link>
               </Button>
               <Button
                 size="lg"
@@ -83,7 +85,9 @@ function HeroSection() {
                 asChild
                 className="bg-[color-mix(in_oklch,var(--h-surface)_70%,transparent)] backdrop-blur-sm"
               >
-                <a href="/sign-in">Sign in</a>
+                <Link to="/sign-in" search={{}}>
+                  Sign in
+                </Link>
               </Button>
             </div>
             <p
@@ -871,7 +875,7 @@ function PricingSection() {
             </ul>
             <div className="mt-auto pt-8">
               <Button size="lg" variant="outline" className="w-full" asChild>
-                <a href="/request-access">Get started free</a>
+                <a href="/sign-in">Get started free</a>
               </Button>
             </div>
           </div>
@@ -924,7 +928,7 @@ function PricingSection() {
               </ul>
               <div className="mt-auto pt-8">
                 <Button size="lg" className="w-full" asChild>
-                  <a href="/request-access">Try Team free for 14 days</a>
+                  <a href="/sign-in">Try Team free for 14 days</a>
                 </Button>
               </div>
             </div>
@@ -957,7 +961,9 @@ function ClosingCTASection() {
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Button size="lg" asChild>
-            <Link to="/request-access">Start free trial</Link>
+            <Link to="/sign-in" search={{}}>
+              Start free trial
+            </Link>
           </Button>
           <Button
             size="lg"

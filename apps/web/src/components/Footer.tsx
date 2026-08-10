@@ -121,8 +121,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/request-access" className={linkClass}>
-                  Request access
+                <Link to="/sign-in" search={{}} className={linkClass}>
+                  Sign in
                 </Link>
               </li>
             </ul>

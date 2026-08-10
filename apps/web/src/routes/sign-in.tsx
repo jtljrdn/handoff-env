@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { authClient } from '#/lib/auth-client'
 import { createResendContactFn } from '#/lib/server-fns/auth'
-import { submitSignupRequestFn } from '#/lib/server-fns/signup-requests'
+import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
@@ -18,21 +18,14 @@ import { FlutedShader } from '#/components/fluted-shader.tsx'
 export const Route = createFileRoute('/sign-in')({
   validateSearch: (
     search: Record<string, unknown>,
-  ): { redirect?: string; invited?: string; error?: string } => ({
+  ): { redirect?: string; invited?: string } => ({
     redirect: typeof search.redirect === 'string' ? search.redirect : undefined,
     invited: typeof search.invited === 'string' ? search.invited : undefined,
-    error: typeof search.error === 'string' ? search.error : undefined,
   }),
   component: SignInPage,
 })
 
-type Step =
-  | 'email'
-  | 'otp'
-  | 'onboarding'
-  | 'not-invited'
-  | 'request-access'
-  | 'request-sent'
+type Step = 'email' | 'otp' | 'onboarding'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -117,18 +110,14 @@ function BackButton({ onClick, label }: { onClick: () => void; label: string }) 
 function SignInPage() {
   const router = useRouter()
   const queryClient = useQueryClient()
-  const { redirect: redirectTo, invited, error: errorParam } = Route.useSearch()
+  const { redirect: redirectTo, invited } = Route.useSearch()
   const [step, setStep] = useState<Step>('email')
   const [direction, setDirection] = useState(1)
   const [email, setEmail] = useState('')
   const [resendIn, setResendIn] = useState(0)
   const [resendNonce, setResendNonce] = useState(0)
   const sendingOtp = useRef(false)
-  const [error, setError] = useState(
-    errorParam === 'INVITE_REQUIRED'
-      ? 'This email is not invited. Request access below.'
-      : '',
-  )
+  const [error, setError] = useState('')
 
   const go = useCallback((next: Step, dir = 1) => {
     setError('')
@@ -185,10 +174,6 @@ function SignInPage() {
         otp: value.otp,
       })
       if (verifyError) {
-        if (verifyError.code === 'INVITE_REQUIRED') {
-          go('not-invited', 1)
-          return
-        }
         setError(verifyError.message ?? 'Invalid code')
         otpForm.setFieldValue('otp', '')
         return
@@ -216,26 +201,6 @@ function SignInPage() {
         console.error('[Handoff] createResendContactFn failed:', err)
       })
       await completeSignIn()
-    },
-  })
-
-  const requestForm = useForm({
-    defaultValues: { name: '', reason: '' },
-    onSubmit: async ({ value }) => {
-      setError('')
-      try {
-        await submitSignupRequestFn({
-          data: {
-            email,
-            name: value.name || undefined,
-            reason: value.reason || undefined,
-          },
-        })
-      } catch {
-        setError('Something went wrong. Please try again.')
-        return
-      }
-      go('request-sent', 1)
     },
   })
 
@@ -272,14 +237,10 @@ function SignInPage() {
     const { error: ghError } = await authClient.signIn.social({
       provider: 'github',
       callbackURL: getRedirectPath(),
-      errorCallbackURL: '/sign-in?error=INVITE_REQUIRED',
+      errorCallbackURL: '/sign-in',
     })
     if (ghError) {
-      setError(
-        ghError.code === 'INVITE_REQUIRED'
-          ? 'This email is not invited. Request access below.'
-          : (ghError.message ?? 'Failed to sign in with GitHub'),
-      )
+      setError(ghError.message ?? 'Failed to sign in with GitHub')
     }
   }
 
@@ -363,6 +324,12 @@ function SignInPage() {
                     >
                       <GitHubIcon className="size-4" />
                       Continue with GitHub
+                      <Badge
+                        variant="secondary"
+                        className="ml-1 h-4 px-1.5 text-[10px] font-semibold tracking-wider"
+                      >
+                        SOON
+                      </Badge>
                     </Button>
                   </div>
                 </>
@@ -444,126 +411,6 @@ function SignInPage() {
                 </>
               )}
 
-              {step === 'not-invited' && (
-                <>
-                  <CardHeader className="px-0">
-                    <CardTitle className="text-xl">Handoff is invite-only</CardTitle>
-                    <CardDescription>
-                      We don't have an invite on file for{' '}
-                      <span className="font-medium text-foreground">{email}</span>.
-                      Request access and we'll be in touch.
-                    </CardDescription>
-                  </CardHeader>
-                  <div className="mt-6 grid gap-3">
-                    <Button className="w-full" onClick={() => go('request-access', 1)}>
-                      Request access
-                    </Button>
-                    <div className="flex justify-center">
-                      <BackButton onClick={backToEmail} label="Use a different email" />
-                    </div>
-                  </div>
-                </>
-              )}
-
-              {step === 'request-access' && (
-                <>
-                  <CardHeader className="px-0">
-                    <CardTitle className="text-xl">Request access</CardTitle>
-                    <CardDescription>
-                      Handoff is in closed preview. Tell us a little about you and
-                      we'll reach out at{' '}
-                      <span className="font-medium text-foreground">{email}</span>.
-                    </CardDescription>
-                  </CardHeader>
-                  <div className="mt-6">
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault()
-                        void requestForm.handleSubmit()
-                      }}
-                      className="grid gap-4"
-                    >
-                      <requestForm.Field name="name">
-                        {(field) => (
-                          <div className="grid gap-2">
-                            <Label htmlFor="req-name">Name (optional)</Label>
-                            <Input
-                              id="req-name"
-                              type="text"
-                              value={field.state.value}
-                              onBlur={field.handleBlur}
-                              onChange={(e) => field.handleChange(e.target.value)}
-                              placeholder="Your name"
-                              autoFocus
-                            />
-                          </div>
-                        )}
-                      </requestForm.Field>
-
-                      <requestForm.Field name="reason">
-                        {(field) => (
-                          <div className="grid gap-2">
-                            <Label htmlFor="req-reason">
-                              What would you use Handoff for? (optional)
-                            </Label>
-                            <textarea
-                              id="req-reason"
-                              rows={3}
-                              value={field.state.value}
-                              onBlur={field.handleBlur}
-                              onChange={(e) => field.handleChange(e.target.value)}
-                              placeholder="A team of 4, syncing prod and staging .env files..."
-                              className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                            />
-                          </div>
-                        )}
-                      </requestForm.Field>
-
-                      {error && <p className="text-sm text-destructive">{error}</p>}
-
-                      <requestForm.Subscribe selector={(s) => s.isSubmitting}>
-                        {(isSubmitting) => (
-                          <Button
-                            type="submit"
-                            disabled={isSubmitting}
-                            className="w-full"
-                          >
-                            {isSubmitting ? 'Sending...' : 'Request invite'}
-                          </Button>
-                        )}
-                      </requestForm.Subscribe>
-                    </form>
-
-                    <div className="mt-4 flex justify-center">
-                      <BackButton onClick={() => go('not-invited', -1)} label="Back" />
-                    </div>
-                  </div>
-                </>
-              )}
-
-              {step === 'request-sent' && (
-                <>
-                  <CardHeader className="px-0">
-                    <CardTitle className="text-xl">Request received</CardTitle>
-                    <CardDescription>
-                      Thanks. If you're a fit, we'll send an invite to{' '}
-                      <span className="font-medium text-foreground">{email}</span>{' '}
-                      soon.
-                    </CardDescription>
-                  </CardHeader>
-                  <div className="mt-6">
-                    <Button
-                      variant="outline"
-                      className="w-full"
-                      onClick={backToEmail}
-                    >
-                      <ArrowLeft className="size-4" />
-                      Back to sign in
-                    </Button>
-                  </div>
-                </>
-              )}
-
               {step === 'onboarding' && (
                 <>
                   <CardHeader className="px-0">
@@ -617,7 +464,7 @@ function SignInPage() {
           </div>
         </div>
         <p className="relative text-xs text-[var(--h-text-3)]">
-          Handoff is invite-only while in beta.
+          Free for small teams. No credit card required.
         </p>
       </div>
 

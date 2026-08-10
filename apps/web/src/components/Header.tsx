@@ -65,12 +65,12 @@ export default function Header({ stars }: HeaderProps) {
         </Link>
 
         <div className="ml-auto flex items-center gap-1">
-          <Button variant="ghost" size="sm" asChild>
+          <Button variant="ghost" size="sm" className="rounded-full" asChild>
             <Link to="/docs/$" params={{ _splat: 'introduction' }}>
               Docs
             </Link>
           </Button>
-          <Button variant="ghost" size="sm" asChild>
+          <Button variant="ghost" size="sm" className="rounded-full" asChild>
             <Link to="/pricing">Pricing</Link>
           </Button>
 
@@ -91,7 +91,7 @@ export default function Header({ stars }: HeaderProps) {
             <div className="h-8 w-20 animate-pulse rounded-full bg-[var(--h-accent-subtle)]" />
           ) : session?.user ? (
             <>
-              <Button variant="ghost" size="sm" asChild>
+              <Button variant="ghost" size="sm" className="rounded-full" asChild>
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
               <DropdownMenu>
@@ -136,7 +136,7 @@ export default function Header({ stars }: HeaderProps) {
               </DropdownMenu>
             </>
           ) : (
-            <Button size="sm" asChild>
+            <Button size="sm" className="rounded-full" asChild>
               <Link to="/sign-in" search={{}}>
                 Get started
               </Link>

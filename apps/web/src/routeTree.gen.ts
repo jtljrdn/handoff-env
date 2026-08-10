@@ -13,7 +13,6 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SecurityRouteImport } from './routes/security'
-import { Route as RequestAccessRouteImport } from './routes/request-access'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as DocsRouteImport } from './routes/docs'
@@ -73,11 +72,6 @@ const SignInRoute = SignInRouteImport.update({
 const SecurityRoute = SecurityRouteImport.update({
   id: '/security',
   path: '/security',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RequestAccessRoute = RequestAccessRouteImport.update({
-  id: '/request-access',
-  path: '/request-access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -289,7 +283,6 @@ export interface FileRoutesByFullPath {
   '/docs': typeof DocsRouteWithChildren
   '/home': typeof HomeRoute
   '/pricing': typeof PricingRoute
-  '/request-access': typeof RequestAccessRoute
   '/security': typeof SecurityRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
@@ -333,7 +326,6 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/home': typeof HomeRoute
   '/pricing': typeof PricingRoute
-  '/request-access': typeof RequestAccessRoute
   '/security': typeof SecurityRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
@@ -379,7 +371,6 @@ export interface FileRoutesById {
   '/docs': typeof DocsRouteWithChildren
   '/home': typeof HomeRoute
   '/pricing': typeof PricingRoute
-  '/request-access': typeof RequestAccessRoute
   '/security': typeof SecurityRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
@@ -426,7 +417,6 @@ export interface FileRouteTypes {
     | '/docs'
     | '/home'
     | '/pricing'
-    | '/request-access'
     | '/security'
     | '/sign-in'
     | '/sign-up'
@@ -470,7 +460,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/home'
     | '/pricing'
-    | '/request-access'
     | '/security'
     | '/sign-in'
     | '/sign-up'
@@ -515,7 +504,6 @@ export interface FileRouteTypes {
     | '/docs'
     | '/home'
     | '/pricing'
-    | '/request-access'
     | '/security'
     | '/sign-in'
     | '/sign-up'
@@ -563,7 +551,6 @@ export interface RootRouteChildren {
   DocsRoute: typeof DocsRouteWithChildren
   HomeRoute: typeof HomeRoute
   PricingRoute: typeof PricingRoute
-  RequestAccessRoute: typeof RequestAccessRoute
   SecurityRoute: typeof SecurityRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
@@ -610,13 +597,6 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/security'
       preLoaderRoute: typeof SecurityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/request-access': {
-      id: '/request-access'
-      path: '/request-access'
-      fullPath: '/request-access'
-      preLoaderRoute: typeof RequestAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -999,7 +979,6 @@ const rootRouteChildren: RootRouteChildren = {
   DocsRoute: DocsRouteWithChildren,
   HomeRoute: HomeRoute,
   PricingRoute: PricingRoute,
-  RequestAccessRoute: RequestAccessRoute,
   SecurityRoute: SecurityRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,

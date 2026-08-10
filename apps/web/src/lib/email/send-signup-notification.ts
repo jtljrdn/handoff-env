@@ -1,25 +1,20 @@
 import { getFromAddress, getResend } from './client'
-import { renderSignupRequestNotificationEmail } from './templates/signup-request-notification'
+import { renderSignupNotificationEmail } from './templates/signup-notification'
 import { logger, errCtx } from '#/lib/logger'
 
 const log = logger.child({ scope: 'email.signup-notify' })
 
 const DEFAULT_NOTIFY_ADDRESS = 'jordan@jtlee.dev'
 
-export async function sendSignupRequestNotificationEmail(input: {
+export async function sendSignupNotificationEmail(input: {
   email: string
   name?: string | null
-  reason?: string | null
 }): Promise<void> {
   const to = process.env.SIGNUP_NOTIFY_EMAIL ?? DEFAULT_NOTIFY_ADDRESS
-  const baseUrl = process.env.BETTER_AUTH_URL ?? ''
-  const reviewUrl = baseUrl ? `${baseUrl}/admin/requests` : null
 
-  const { subject, html } = renderSignupRequestNotificationEmail({
+  const { subject, html } = renderSignupNotificationEmail({
     email: input.email,
     name: input.name,
-    reason: input.reason,
-    reviewUrl,
   })
 
   const resend = getResend()

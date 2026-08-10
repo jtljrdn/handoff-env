@@ -96,7 +96,9 @@ function About() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Button asChild>
-                <Link to="/request-access">Request access</Link>
+                <Link to="/sign-in" search={{}}>
+                  Get started free
+                </Link>
               </Button>
               <Button variant="outline" asChild>
                 <Link to="/security" className="group gap-1.5">
