@@ -1,11 +1,26 @@
 import { useRef, useState } from 'react'
+import { Monitor, Moon, Sun } from 'lucide-react'
 import { useMountEffect } from '#/hooks/useMountEffect'
+import { Button } from '#/components/ui/button'
+import { cn } from '#/lib/utils.ts'
 
 type ThemeMode = 'light' | 'dark' | 'auto'
 
+const MODES = [
+  { mode: 'light', Icon: Sun, next: 'dark', label: 'Light' },
+  { mode: 'dark', Icon: Moon, next: 'auto', label: 'Dark' },
+  { mode: 'auto', Icon: Monitor, next: 'light', label: 'System' },
+] as const satisfies ReadonlyArray<{
+  mode: ThemeMode
+  Icon: typeof Sun
+  next: ThemeMode
+  label: string
+}>
+
+// ponytail: default must match THEME_INIT_SCRIPT in __root.tsx or the theme flips on mount
 function getInitialMode(): ThemeMode {
   if (typeof window === 'undefined') {
-    return 'auto'
+    return 'light'
   }
 
   const stored = window.localStorage.getItem('theme')
@@ -13,7 +28,7 @@ function getInitialMode(): ThemeMode {
     return stored
   }
 
-  return 'auto'
+  return 'light'
 }
 
 function applyThemeMode(mode: ThemeMode) {
@@ -33,7 +48,7 @@ function applyThemeMode(mode: ThemeMode) {
 }
 
 export default function ThemeToggle() {
-  const [mode, setMode] = useState<ThemeMode>('auto')
+  const [mode, setMode] = useState<ThemeMode>('light')
   const modeRef = useRef(mode)
   modeRef.current = mode
 
@@ -53,28 +68,42 @@ export default function ThemeToggle() {
     return () => media.removeEventListener('change', onChange)
   })
 
+  const current = MODES.find((m) => m.mode === mode) ?? MODES[0]
+
   function toggleMode() {
-    const nextMode: ThemeMode =
-      mode === 'light' ? 'dark' : mode === 'dark' ? 'auto' : 'light'
-    setMode(nextMode)
-    applyThemeMode(nextMode)
-    window.localStorage.setItem('theme', nextMode)
+    // Read from the ref, not `current`: rapid clicks batch into one render and
+    // would otherwise all resolve against the same stale mode.
+    const next = (MODES.find((m) => m.mode === modeRef.current) ?? MODES[0]).next
+    modeRef.current = next
+    setMode(next)
+    applyThemeMode(next)
+    window.localStorage.setItem('theme', next)
   }
 
-  const label =
-    mode === 'auto'
-      ? 'Theme: auto (system). Click to switch to light.'
-      : `Theme: ${mode}. Click to switch.`
+  const nextLabel = MODES.find((m) => m.mode === current.next)!.label
+  const label = `Theme: ${current.label.toLowerCase()}. Switch to ${nextLabel.toLowerCase()}.`
 
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size="icon-sm"
       onClick={toggleMode}
       aria-label={label}
       title={label}
-      className="rounded-lg border border-[var(--h-border)] bg-[var(--h-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--h-text-2)] transition-colors hover:text-[var(--h-text)]"
+      className="relative rounded-full text-[var(--h-text-2)]"
     >
-      {mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark' : 'Light'}
-    </button>
+      {MODES.map(({ mode: candidate, Icon }) => (
+        <Icon
+          key={candidate}
+          className={cn(
+            'absolute transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none',
+            candidate === mode
+              ? 'rotate-0 scale-100 opacity-100'
+              : '-rotate-90 scale-50 opacity-0',
+          )}
+        />
+      ))}
+    </Button>
   )
 }

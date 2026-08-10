@@ -16,6 +16,7 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import { Button } from '../components/ui/button'
 import { Toaster } from '../components/ui/sonner'
 import { SITE_URL } from '#/lib/site'
+import { getRepoStarsFn } from '#/lib/server-fns/github'
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
@@ -70,6 +71,9 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       { rel: 'canonical', href: SITE_URL },
     ],
   }),
+  loader: () => getRepoStarsFn(),
+  // The count is cached server-side; client navigations reuse the SSR value.
+  staleTime: Infinity,
   shellComponent: RootDocument,
   component: RootComponent,
   notFoundComponent: NotFoundPage,
@@ -78,13 +82,14 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootComponent() {
   const matches = useMatches()
+  const stars = Route.useLoaderData()
   const hideChrome = matches.some(
     (m) => m.routeId === '/_authed' || m.routeId === '/sign-in',
   )
 
   return (
     <>
-      {!hideChrome && <Header />}
+      {!hideChrome && <Header stars={stars} />}
       <Outlet />
       {!hideChrome && <Footer />}
     </>

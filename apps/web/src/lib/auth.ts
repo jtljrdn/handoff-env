@@ -18,6 +18,7 @@ import { activateTrialForOrg } from '#/lib/billing/trial'
 import { syncSeatsForOrg } from '#/lib/billing/seats'
 import { sendOtpEmail } from '#/lib/email/send-otp'
 import { createResendContact } from '#/lib/email/create-contact'
+import { sendSignupNotificationEmail } from '#/lib/email/send-signup-notification'
 import { logger, errCtx } from '#/lib/logger'
 import { recordAudit } from '#/lib/services/audit'
 
@@ -84,34 +85,6 @@ export const auth = betterAuth({
               code: 'EMAIL_REQUIRED',
             })
           }
-
-          const email = user.email.toLowerCase().trim()
-
-          const inviteRes = await pool.query(
-            `SELECT 1 FROM signup_invite
-              WHERE lower(email) = $1
-                AND used_at IS NULL
-                AND expires_at > now()
-              LIMIT 1`,
-            [email],
-          )
-          if ((inviteRes.rowCount ?? 0) > 0) return
-
-          const orgInviteRes = await pool.query(
-            `SELECT 1 FROM invitation
-              WHERE lower(email) = $1
-                AND status = 'pending'
-                AND "expiresAt" > now()
-              LIMIT 1`,
-            [email],
-          )
-          if ((orgInviteRes.rowCount ?? 0) > 0) return
-
-          authLog.info('signup.blocked', { email })
-          throw new APIError('FORBIDDEN', {
-            message: 'This email is not invited.',
-            code: 'INVITE_REQUIRED',
-          })
         },
         after: async (user, context) => {
           if (user.email) {
@@ -132,6 +105,20 @@ export const auth = betterAuth({
             } catch (err) {
               authLog.error(
                 'signup_invite.consume_failed',
+                errCtx(err, { userId: user.id, email: user.email }),
+              )
+            }
+          }
+
+          if (user.email) {
+            try {
+              await sendSignupNotificationEmail({
+                email: user.email,
+                name: user.name,
+              })
+            } catch (err) {
+              authLog.error(
+                'signup_notification.failed',
                 errCtx(err, { userId: user.id, email: user.email }),
               )
             }

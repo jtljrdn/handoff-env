@@ -20,44 +20,26 @@ function detailRow(label: string, value: string): string {
   </tr>`
 }
 
-export function renderSignupRequestNotificationEmail(input: {
+export function renderSignupNotificationEmail(input: {
   email: string
   name?: string | null
-  reason?: string | null
-  reviewUrl?: string | null
 }): { subject: string; html: string } {
-  const subject = `New invite request from ${input.email}`
+  const subject = `New Handoff signup: ${input.email}`
 
   const rows =
     detailRow('Email', input.email) +
-    (input.name ? detailRow('Name', input.name) : '') +
-    (input.reason ? detailRow('Reason', input.reason) : '')
+    (input.name ? detailRow('Name', input.name) : '')
 
   const detailsTable = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 24px 0;border-top:1px solid ${brand.border};">
     ${rows}
   </table>`
 
-  const reviewCta = input.reviewUrl
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 16px 0;">
-        <tr>
-          <td align="left">
-            <a href="${escape(input.reviewUrl)}"
-               style="display:inline-block;background-color:${brand.panel};color:${brand.panelText};text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.01em;padding:10px 18px;border-radius:8px;border:1px solid ${brand.panelBorder};">
-              Review in admin
-            </a>
-          </td>
-        </tr>
-      </table>`
-    : ''
-
   const html = renderBaseEmail({
     title: subject,
-    preheader: `New invite request from ${input.email}`,
-    heading: 'New invite request',
+    preheader: `New Handoff signup: ${input.email}`,
+    heading: 'New signup',
     bodyHtml:
-      paragraph('Someone just requested access to Handoff.') +
-      detailsTable +
-      reviewCta,
+      paragraph('Someone just created a Handoff account.') + detailsTable,
   })
 
   return { subject, html }

@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { Link, useRouter } from '@tanstack/react-router'
 import { LogOut, Building2 } from 'lucide-react'
+import { useMountEffect } from '#/hooks/useMountEffect'
 import { authClient } from '#/lib/auth-client'
 import { lockVault } from '#/lib/vault/store'
 import { Button } from '#/components/ui/button'
 import { Logo } from '#/components/Logo.tsx'
+import ThemeToggle from '#/components/ThemeToggle'
+import GitHubStarButton from '#/components/GitHubStarButton'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,10 +17,34 @@ import {
   DropdownMenuTrigger,
 } from '#/components/ui/dropdown-menu'
 
-export default function Header() {
+// Below this the header is always shown, so the reveal near the top of a page
+// doesn't fight the scroll direction.
+const HEADER_PARK_Y = 120
+
+interface HeaderProps {
+  stars: number | null
+}
+
+export default function Header({ stars }: HeaderProps) {
   const router = useRouter()
   const { data: session, isPending } = authClient.useSession()
   const activeOrg = authClient.useActiveOrganization()
+  const [hidden, setHidden] = useState(false)
+
+  useMountEffect(() => {
+    let lastY = window.scrollY
+
+    const onScroll = () => {
+      const y = window.scrollY
+      // ponytail: ignore sub-pixel and rubber-band jitter, no rAF throttle needed
+      if (Math.abs(y - lastY) < 6) return
+      setHidden(y > lastY && y > HEADER_PARK_Y)
+      lastY = y
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  })
 
   async function onSignOut() {
     lockVault()
@@ -25,26 +53,45 @@ export default function Header() {
   }
 
   return (
-    <header className="pointer-events-none sticky top-0 z-50 px-4 pt-4">
-      <nav className="pointer-events-auto page-wrap flex items-center gap-4 rounded-full border border-[color-mix(in_oklch,var(--h-border)_70%,transparent)] bg-[color-mix(in_oklch,var(--h-surface)_78%,transparent)] py-2 pl-5 pr-2 shadow-[0_12px_32px_-16px_oklch(0.35_0.1_264_/_0.28)] backdrop-blur-2xl">
-        <Link to="/" className="pointer-events-auto">
-          <Logo />
+    <header
+      className="pointer-events-none sticky top-0 z-50 px-4 pt-4 transition-transform duration-300 ease-out motion-reduce:transition-none"
+      style={{ transform: hidden ? 'translateY(-110%)' : undefined }}
+    >
+      <nav className="pointer-events-auto page-wrap flex items-center gap-2 pl-4 sm:gap-4 sm:pl-5 rounded-full border border-[color-mix(in_oklch,var(--h-border)_70%,transparent)] bg-[color-mix(in_oklch,var(--h-surface)_78%,transparent)] py-2 pr-2 shadow-[0_12px_32px_-16px_oklch(0.35_0.1_264_/_0.28)] backdrop-blur-2xl">
+        {/* Mark-only below sm: the wordmark is what pushes the pill to overflow. */}
+        <Link to="/" className="pointer-events-auto shrink-0">
+          <Logo showWordmark={false} className="sm:hidden" />
+          <Logo className="hidden sm:flex" />
         </Link>
 
         <div className="ml-auto flex items-center gap-1">
-          <Button variant="ghost" size="sm" asChild>
+          <Button variant="ghost" size="sm" className="rounded-full" asChild>
             <Link to="/docs/$" params={{ _splat: 'introduction' }}>
               Docs
             </Link>
           </Button>
-          <Button variant="ghost" size="sm" asChild>
+          <Button variant="ghost" size="sm" className="rounded-full" asChild>
             <Link to="/pricing">Pricing</Link>
           </Button>
+
+          <span
+            aria-hidden="true"
+            className="mx-1.5 hidden h-4 w-px bg-[var(--h-border)] sm:block"
+          />
+
+          <GitHubStarButton stars={stars} className="hidden sm:inline-flex" />
+          <ThemeToggle />
+
+          <span
+            aria-hidden="true"
+            className="mx-1.5 hidden h-4 w-px bg-[var(--h-border)] sm:block"
+          />
+
           {isPending ? (
             <div className="h-8 w-20 animate-pulse rounded-full bg-[var(--h-accent-subtle)]" />
           ) : session?.user ? (
             <>
-              <Button variant="ghost" size="sm" asChild>
+              <Button variant="ghost" size="sm" className="rounded-full" asChild>
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
               <DropdownMenu>
@@ -89,7 +136,7 @@ export default function Header() {
               </DropdownMenu>
             </>
           ) : (
-            <Button size="sm" asChild>
+            <Button size="sm" className="rounded-full" asChild>
               <Link to="/sign-in" search={{}}>
                 Get started
               </Link>
