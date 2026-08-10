@@ -47,6 +47,16 @@ export function VercelLogo({ className }: LogoProps) {
   )
 }
 
+// Wordmark, not a square glyph: the viewBox is cropped to the ink so callers
+// can size it by width and keep it legible next to text.
+export function NpmLogo({ className }: LogoProps) {
+  return (
+    <svg viewBox="0 7.334 24 9.332" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.332h-2.669zm12.001 0h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.331zM10.665 10H12v2.667h-1.335V10z" />
+    </svg>
+  )
+}
+
 export const TOOL_LOGOS: Array<{
   name: string
   Logo: ComponentType<LogoProps>

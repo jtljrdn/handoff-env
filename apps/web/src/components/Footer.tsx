@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Logo } from '#/components/Logo.tsx'
-import { GitHubLogo } from '#/components/tool-logos'
-import { REPO_SLUG, REPO_URL } from '#/lib/site'
+import { GitHubLogo, NpmLogo } from '#/components/tool-logos'
+import { NPM_URL, REPO_SLUG, REPO_URL } from '#/lib/site'
 
 const linkClass =
   'text-sm text-[var(--h-text-2)] transition-colors hover:text-[var(--h-text)]'
@@ -100,6 +100,17 @@ export default function Footer() {
                 >
                   <GitHubLogo className="size-3.5" />
                   GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href={NPM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${linkClass} inline-flex items-center gap-1.5`}
+                >
+                  <NpmLogo className="w-5" />
+                  npm
                 </a>
               </li>
             </ul>
