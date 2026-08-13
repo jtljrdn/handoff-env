@@ -1,0 +1,5 @@
+{
+  "projectSlug": "handoff-web",
+  "defaultEnv": "dev",
+  "apiUrl": "https://www.gethandoff.dev"
+}
