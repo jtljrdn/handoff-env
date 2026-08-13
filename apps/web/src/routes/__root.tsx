@@ -15,7 +15,7 @@ import Header from '../components/Header'
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import { Button } from '../components/ui/button'
 import { Toaster } from '../components/ui/sonner'
-import { SITE_URL } from '#/lib/site'
+import { OG_IMAGE_ALT, OG_IMAGE_URL, SITE_URL, X_HANDLE } from '#/lib/site'
 import { getRepoStarsFn } from '#/lib/server-fns/github'
 import appCss from '../styles.css?url'
 
@@ -30,7 +30,6 @@ const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getIte
 const SITE_TITLE = 'Handoff · Environment variables for teams'
 const SITE_DESCRIPTION =
   'The simplest way to share environment variables with your team. Push, pull, done.'
-const OG_IMAGE_URL = `${SITE_URL}/images/og-image.png`
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   head: () => ({
@@ -52,19 +51,15 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       { property: 'og:image:type', content: 'image/png' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      {
-        property: 'og:image:alt',
-        content: 'Handoff: your .env file, but shared.',
-      },
+      { property: 'og:image:alt', content: OG_IMAGE_ALT },
 
       { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:site', content: X_HANDLE },
+      { name: 'twitter:creator', content: X_HANDLE },
       { name: 'twitter:title', content: SITE_TITLE },
       { name: 'twitter:description', content: SITE_DESCRIPTION },
       { name: 'twitter:image', content: OG_IMAGE_URL },
-      {
-        name: 'twitter:image:alt',
-        content: 'Handoff: your .env file, but shared.',
-      },
+      { name: 'twitter:image:alt', content: OG_IMAGE_ALT },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
