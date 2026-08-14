@@ -9,84 +9,62 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SignUpRouteImport } from './routes/sign-up'
-import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as SecurityRouteImport } from './routes/security'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as HomeRouteImport } from './routes/home'
-import { Route as DocsRouteImport } from './routes/docs'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as AuthedRouteImport } from './routes/_authed'
-import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DocsIndexRouteImport } from './routes/docs/index'
-import { Route as SShareIdRouteImport } from './routes/s.$shareId'
-import { Route as InviteInvitationIdRouteImport } from './routes/invite.$invitationId'
-import { Route as DocsSplatRouteImport } from './routes/docs/$'
-import { Route as CliAuthorizeRouteImport } from './routes/cli.authorize'
-import { Route as ApiHealthzRouteImport } from './routes/api/healthz'
-import { Route as AuthedOrganizationRouteImport } from './routes/_authed/organization'
-import { Route as AuthedOnboardingRouteImport } from './routes/_authed/onboarding'
-import { Route as AuthedLogsRouteImport } from './routes/_authed/logs'
-import { Route as AuthedDashboardRouteImport } from './routes/_authed/dashboard'
+import { Route as AdminRouteImport } from './routes/_admin'
+import { Route as AuthedRouteImport } from './routes/_authed'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as DocsRouteImport } from './routes/docs'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthedBillingRouteImport } from './routes/_authed/billing'
-import { Route as AuthedBillingIndexRouteImport } from './routes/_authed/billing.index'
+import { Route as AuthedDashboardRouteImport } from './routes/_authed/dashboard'
+import { Route as AuthedLogsRouteImport } from './routes/_authed/logs'
+import { Route as AuthedOnboardingRouteImport } from './routes/_authed/onboarding'
+import { Route as AuthedOrganizationRouteImport } from './routes/_authed/organization'
+import { Route as ApiHealthzRouteImport } from './routes/api/healthz'
+import { Route as CliAuthorizeRouteImport } from './routes/cli.authorize'
+import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsSplatRouteImport } from './routes/docs/$'
+import { Route as InviteInvitationIdRouteImport } from './routes/invite.$invitationId'
+import { Route as SShareIdRouteImport } from './routes/s.$shareId'
 import { Route as AdminAdminIndexRouteImport } from './routes/_admin/admin.index'
-import { Route as ApiShareShareIdRouteImport } from './routes/api/share/$shareId'
-import { Route as ApiCliWhoamiRouteImport } from './routes/api/cli/whoami'
-import { Route as ApiCliShareRouteImport } from './routes/api/cli/share'
-import { Route as ApiCliPushRouteImport } from './routes/api/cli/push'
-import { Route as ApiCliPullRouteImport } from './routes/api/cli/pull'
-import { Route as ApiCliInitRouteImport } from './routes/api/cli/init'
-import { Route as ApiCliDiffRouteImport } from './routes/api/cli/diff'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as AuthedVaultUnlockRouteImport } from './routes/_authed/vault.unlock'
-import { Route as AuthedVaultSetupRouteImport } from './routes/_authed/vault.setup'
-import { Route as AuthedVaultRecoverRouteImport } from './routes/_authed/vault.recover'
-import { Route as AuthedProjectsProjectIdRouteImport } from './routes/_authed/projects/$projectId'
-import { Route as AuthedOrganizationApiKeysRouteImport } from './routes/_authed/organization_.api-keys'
-import { Route as AuthedBillingCheckoutRouteImport } from './routes/_authed/billing.checkout'
-import { Route as AdminAdminRequestsRouteImport } from './routes/_admin/admin.requests'
-import { Route as AdminAdminInvitesRouteImport } from './routes/_admin/admin.invites'
 import { Route as AdminAdminElevateRouteImport } from './routes/_admin/admin.elevate'
+import { Route as AdminAdminInvitesRouteImport } from './routes/_admin/admin.invites'
+import { Route as AdminAdminRequestsRouteImport } from './routes/_admin/admin.requests'
+import { Route as AuthedBillingIndexRouteImport } from './routes/_authed/billing.index'
+import { Route as AuthedBillingCheckoutRouteImport } from './routes/_authed/billing.checkout'
+import { Route as AuthedOrganizationApiKeysRouteImport } from './routes/_authed/organization_.api-keys'
+import { Route as AuthedProjectsProjectIdRouteImport } from './routes/_authed/projects/$projectId'
+import { Route as AuthedVaultRecoverRouteImport } from './routes/_authed/vault.recover'
+import { Route as AuthedVaultSetupRouteImport } from './routes/_authed/vault.setup'
+import { Route as AuthedVaultUnlockRouteImport } from './routes/_authed/vault.unlock'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiCliDiffRouteImport } from './routes/api/cli/diff'
+import { Route as ApiCliInitRouteImport } from './routes/api/cli/init'
+import { Route as ApiCliPullRouteImport } from './routes/api/cli/pull'
+import { Route as ApiCliPushRouteImport } from './routes/api/cli/push'
+import { Route as ApiCliShareRouteImport } from './routes/api/cli/share'
+import { Route as ApiCliWhoamiRouteImport } from './routes/api/cli/whoami'
+import { Route as ApiShareShareIdRouteImport } from './routes/api/share/$shareId'
 import { Route as AuthedProjectsProjectIdIndexRouteImport } from './routes/_authed/projects/$projectId/index'
-import { Route as AuthedProjectsProjectIdSettingsRouteImport } from './routes/_authed/projects/$projectId/settings'
 import { Route as AuthedProjectsProjectIdActivityRouteImport } from './routes/_authed/projects/$projectId/activity'
+import { Route as AuthedProjectsProjectIdSettingsRouteImport } from './routes/_authed/projects/$projectId/settings'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignUpRoute = SignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SecurityRoute = SecurityRouteImport.update({
-  id: '/security',
-  path: '/security',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HomeRoute = HomeRouteImport.update({
-  id: '/home',
-  path: '/home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocsRoute = DocsRouteImport.update({
-  id: '/docs',
-  path: '/docs',
+const AuthedRoute = AuthedRouteImport.update({
+  id: '/_authed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -94,62 +72,44 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedRoute = AuthedRouteImport.update({
-  id: '/_authed',
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/_admin',
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsIndexRoute = DocsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DocsRoute,
-} as any)
-const SShareIdRoute = SShareIdRouteImport.update({
-  id: '/s/$shareId',
-  path: '/s/$shareId',
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InviteInvitationIdRoute = InviteInvitationIdRouteImport.update({
-  id: '/invite/$invitationId',
-  path: '/invite/$invitationId',
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsSplatRoute = DocsSplatRouteImport.update({
-  id: '/$',
-  path: '/$',
-  getParentRoute: () => DocsRoute,
-} as any)
-const CliAuthorizeRoute = CliAuthorizeRouteImport.update({
-  id: '/cli/authorize',
-  path: '/cli/authorize',
+const SignUpRoute = SignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiHealthzRoute = ApiHealthzRouteImport.update({
-  id: '/api/healthz',
-  path: '/api/healthz',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedOrganizationRoute = AuthedOrganizationRouteImport.update({
-  id: '/organization',
-  path: '/organization',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedOnboardingRoute = AuthedOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedLogsRoute = AuthedLogsRouteImport.update({
-  id: '/logs',
-  path: '/logs',
+const AuthedBillingRoute = AuthedBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
   getParentRoute: () => AuthedRoute,
 } as any)
 const AuthedDashboardRoute = AuthedDashboardRouteImport.update({
@@ -157,100 +117,54 @@ const AuthedDashboardRoute = AuthedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedBillingRoute = AuthedBillingRouteImport.update({
-  id: '/billing',
-  path: '/billing',
+const AuthedLogsRoute = AuthedLogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedBillingIndexRoute = AuthedBillingIndexRouteImport.update({
+const AuthedOnboardingRoute = AuthedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedOrganizationRoute = AuthedOrganizationRouteImport.update({
+  id: '/organization',
+  path: '/organization',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const ApiHealthzRoute = ApiHealthzRouteImport.update({
+  id: '/api/healthz',
+  path: '/api/healthz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CliAuthorizeRoute = CliAuthorizeRouteImport.update({
+  id: '/cli/authorize',
+  path: '/cli/authorize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AuthedBillingRoute,
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSplatRoute = DocsSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => DocsRoute,
+} as any)
+const InviteInvitationIdRoute = InviteInvitationIdRouteImport.update({
+  id: '/invite/$invitationId',
+  path: '/invite/$invitationId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SShareIdRoute = SShareIdRouteImport.update({
+  id: '/s/$shareId',
+  path: '/s/$shareId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminAdminIndexRoute = AdminAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
-  getParentRoute: () => AdminRoute,
-} as any)
-const ApiShareShareIdRoute = ApiShareShareIdRouteImport.update({
-  id: '/api/share/$shareId',
-  path: '/api/share/$shareId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCliWhoamiRoute = ApiCliWhoamiRouteImport.update({
-  id: '/api/cli/whoami',
-  path: '/api/cli/whoami',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCliShareRoute = ApiCliShareRouteImport.update({
-  id: '/api/cli/share',
-  path: '/api/cli/share',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCliPushRoute = ApiCliPushRouteImport.update({
-  id: '/api/cli/push',
-  path: '/api/cli/push',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCliPullRoute = ApiCliPullRouteImport.update({
-  id: '/api/cli/pull',
-  path: '/api/cli/pull',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCliInitRoute = ApiCliInitRouteImport.update({
-  id: '/api/cli/init',
-  path: '/api/cli/init',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCliDiffRoute = ApiCliDiffRouteImport.update({
-  id: '/api/cli/diff',
-  path: '/api/cli/diff',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthedVaultUnlockRoute = AuthedVaultUnlockRouteImport.update({
-  id: '/vault/unlock',
-  path: '/vault/unlock',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedVaultSetupRoute = AuthedVaultSetupRouteImport.update({
-  id: '/vault/setup',
-  path: '/vault/setup',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedVaultRecoverRoute = AuthedVaultRecoverRouteImport.update({
-  id: '/vault/recover',
-  path: '/vault/recover',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedProjectsProjectIdRoute = AuthedProjectsProjectIdRouteImport.update({
-  id: '/projects/$projectId',
-  path: '/projects/$projectId',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedOrganizationApiKeysRoute =
-  AuthedOrganizationApiKeysRouteImport.update({
-    id: '/organization_/api-keys',
-    path: '/organization/api-keys',
-    getParentRoute: () => AuthedRoute,
-  } as any)
-const AuthedBillingCheckoutRoute = AuthedBillingCheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => AuthedBillingRoute,
-} as any)
-const AdminAdminRequestsRoute = AdminAdminRequestsRouteImport.update({
-  id: '/admin/requests',
-  path: '/admin/requests',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAdminInvitesRoute = AdminAdminInvitesRouteImport.update({
-  id: '/admin/invites',
-  path: '/admin/invites',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminAdminElevateRoute = AdminAdminElevateRouteImport.update({
@@ -258,22 +172,108 @@ const AdminAdminElevateRoute = AdminAdminElevateRouteImport.update({
   path: '/admin/elevate',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminInvitesRoute = AdminAdminInvitesRouteImport.update({
+  id: '/admin/invites',
+  path: '/admin/invites',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminRequestsRoute = AdminAdminRequestsRouteImport.update({
+  id: '/admin/requests',
+  path: '/admin/requests',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AuthedBillingIndexRoute = AuthedBillingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthedBillingRoute,
+} as any)
+const AuthedBillingCheckoutRoute = AuthedBillingCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => AuthedBillingRoute,
+} as any)
+const AuthedOrganizationApiKeysRoute =
+  AuthedOrganizationApiKeysRouteImport.update({
+    id: '/organization_/api-keys',
+    path: '/organization/api-keys',
+    getParentRoute: () => AuthedRoute,
+  } as any)
+const AuthedProjectsProjectIdRoute = AuthedProjectsProjectIdRouteImport.update({
+  id: '/projects/$projectId',
+  path: '/projects/$projectId',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedVaultRecoverRoute = AuthedVaultRecoverRouteImport.update({
+  id: '/vault/recover',
+  path: '/vault/recover',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedVaultSetupRoute = AuthedVaultSetupRouteImport.update({
+  id: '/vault/setup',
+  path: '/vault/setup',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedVaultUnlockRoute = AuthedVaultUnlockRouteImport.update({
+  id: '/vault/unlock',
+  path: '/vault/unlock',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCliDiffRoute = ApiCliDiffRouteImport.update({
+  id: '/api/cli/diff',
+  path: '/api/cli/diff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCliInitRoute = ApiCliInitRouteImport.update({
+  id: '/api/cli/init',
+  path: '/api/cli/init',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCliPullRoute = ApiCliPullRouteImport.update({
+  id: '/api/cli/pull',
+  path: '/api/cli/pull',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCliPushRoute = ApiCliPushRouteImport.update({
+  id: '/api/cli/push',
+  path: '/api/cli/push',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCliShareRoute = ApiCliShareRouteImport.update({
+  id: '/api/cli/share',
+  path: '/api/cli/share',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCliWhoamiRoute = ApiCliWhoamiRouteImport.update({
+  id: '/api/cli/whoami',
+  path: '/api/cli/whoami',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShareShareIdRoute = ApiShareShareIdRouteImport.update({
+  id: '/api/share/$shareId',
+  path: '/api/share/$shareId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedProjectsProjectIdIndexRoute =
   AuthedProjectsProjectIdIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AuthedProjectsProjectIdRoute,
   } as any)
-const AuthedProjectsProjectIdSettingsRoute =
-  AuthedProjectsProjectIdSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthedProjectsProjectIdRoute,
-  } as any)
 const AuthedProjectsProjectIdActivityRoute =
   AuthedProjectsProjectIdActivityRouteImport.update({
     id: '/activity',
     path: '/activity',
+    getParentRoute: () => AuthedProjectsProjectIdRoute,
+  } as any)
+const AuthedProjectsProjectIdSettingsRoute =
+  AuthedProjectsProjectIdSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
     getParentRoute: () => AuthedProjectsProjectIdRoute,
   } as any)
 
@@ -571,67 +571,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sign-up': {
-      id: '/sign-up'
-      path: '/sign-up'
-      fullPath: '/sign-up'
-      preLoaderRoute: typeof SignUpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/security': {
-      id: '/security'
-      path: '/security'
-      fullPath: '/security'
-      preLoaderRoute: typeof SecurityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/home': {
-      id: '/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof HomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs': {
-      id: '/docs'
-      path: '/docs'
-      fullPath: '/docs'
-      preLoaderRoute: typeof DocsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authed': {
-      id: '/_authed'
-      path: ''
+    '/': {
+      id: '/'
+      path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AuthedRouteImport
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_admin': {
@@ -641,74 +585,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
+    '/_authed': {
+      id: '/_authed'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AuthedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs/': {
-      id: '/docs/'
-      path: '/'
-      fullPath: '/docs/'
-      preLoaderRoute: typeof DocsIndexRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/s/$shareId': {
-      id: '/s/$shareId'
-      path: '/s/$shareId'
-      fullPath: '/s/$shareId'
-      preLoaderRoute: typeof SShareIdRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/invite/$invitationId': {
-      id: '/invite/$invitationId'
-      path: '/invite/$invitationId'
-      fullPath: '/invite/$invitationId'
-      preLoaderRoute: typeof InviteInvitationIdRouteImport
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs/$': {
-      id: '/docs/$'
-      path: '/$'
-      fullPath: '/docs/$'
-      preLoaderRoute: typeof DocsSplatRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/cli/authorize': {
-      id: '/cli/authorize'
-      path: '/cli/authorize'
-      fullPath: '/cli/authorize'
-      preLoaderRoute: typeof CliAuthorizeRouteImport
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/healthz': {
-      id: '/api/healthz'
-      path: '/api/healthz'
-      fullPath: '/api/healthz'
-      preLoaderRoute: typeof ApiHealthzRouteImport
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authed/organization': {
-      id: '/_authed/organization'
-      path: '/organization'
-      fullPath: '/organization'
-      preLoaderRoute: typeof AuthedOrganizationRouteImport
-      parentRoute: typeof AuthedRoute
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authed/onboarding': {
-      id: '/_authed/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof AuthedOnboardingRouteImport
-      parentRoute: typeof AuthedRoute
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authed/logs': {
-      id: '/_authed/logs'
-      path: '/logs'
-      fullPath: '/logs'
-      preLoaderRoute: typeof AuthedLogsRouteImport
+    '/sign-up': {
+      id: '/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof SignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authed/billing': {
+      id: '/_authed/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof AuthedBillingRouteImport
       parentRoute: typeof AuthedRoute
     }
     '/_authed/dashboard': {
@@ -718,137 +662,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDashboardRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/billing': {
-      id: '/_authed/billing'
-      path: '/billing'
-      fullPath: '/billing'
-      preLoaderRoute: typeof AuthedBillingRouteImport
+    '/_authed/logs': {
+      id: '/_authed/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof AuthedLogsRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/billing/': {
-      id: '/_authed/billing/'
+    '/_authed/onboarding': {
+      id: '/_authed/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthedOnboardingRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/organization': {
+      id: '/_authed/organization'
+      path: '/organization'
+      fullPath: '/organization'
+      preLoaderRoute: typeof AuthedOrganizationRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/api/healthz': {
+      id: '/api/healthz'
+      path: '/api/healthz'
+      fullPath: '/api/healthz'
+      preLoaderRoute: typeof ApiHealthzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cli/authorize': {
+      id: '/cli/authorize'
+      path: '/cli/authorize'
+      fullPath: '/cli/authorize'
+      preLoaderRoute: typeof CliAuthorizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/': {
+      id: '/docs/'
       path: '/'
-      fullPath: '/billing/'
-      preLoaderRoute: typeof AuthedBillingIndexRouteImport
-      parentRoute: typeof AuthedBillingRoute
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/$': {
+      id: '/docs/$'
+      path: '/$'
+      fullPath: '/docs/$'
+      preLoaderRoute: typeof DocsSplatRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/invite/$invitationId': {
+      id: '/invite/$invitationId'
+      path: '/invite/$invitationId'
+      fullPath: '/invite/$invitationId'
+      preLoaderRoute: typeof InviteInvitationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$shareId': {
+      id: '/s/$shareId'
+      path: '/s/$shareId'
+      fullPath: '/s/$shareId'
+      preLoaderRoute: typeof SShareIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_admin/admin/': {
       id: '/_admin/admin/'
       path: '/admin'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminAdminIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/api/share/$shareId': {
-      id: '/api/share/$shareId'
-      path: '/api/share/$shareId'
-      fullPath: '/api/share/$shareId'
-      preLoaderRoute: typeof ApiShareShareIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cli/whoami': {
-      id: '/api/cli/whoami'
-      path: '/api/cli/whoami'
-      fullPath: '/api/cli/whoami'
-      preLoaderRoute: typeof ApiCliWhoamiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cli/share': {
-      id: '/api/cli/share'
-      path: '/api/cli/share'
-      fullPath: '/api/cli/share'
-      preLoaderRoute: typeof ApiCliShareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cli/push': {
-      id: '/api/cli/push'
-      path: '/api/cli/push'
-      fullPath: '/api/cli/push'
-      preLoaderRoute: typeof ApiCliPushRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cli/pull': {
-      id: '/api/cli/pull'
-      path: '/api/cli/pull'
-      fullPath: '/api/cli/pull'
-      preLoaderRoute: typeof ApiCliPullRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cli/init': {
-      id: '/api/cli/init'
-      path: '/api/cli/init'
-      fullPath: '/api/cli/init'
-      preLoaderRoute: typeof ApiCliInitRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cli/diff': {
-      id: '/api/cli/diff'
-      path: '/api/cli/diff'
-      fullPath: '/api/cli/diff'
-      preLoaderRoute: typeof ApiCliDiffRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authed/vault/unlock': {
-      id: '/_authed/vault/unlock'
-      path: '/vault/unlock'
-      fullPath: '/vault/unlock'
-      preLoaderRoute: typeof AuthedVaultUnlockRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/vault/setup': {
-      id: '/_authed/vault/setup'
-      path: '/vault/setup'
-      fullPath: '/vault/setup'
-      preLoaderRoute: typeof AuthedVaultSetupRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/vault/recover': {
-      id: '/_authed/vault/recover'
-      path: '/vault/recover'
-      fullPath: '/vault/recover'
-      preLoaderRoute: typeof AuthedVaultRecoverRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/projects/$projectId': {
-      id: '/_authed/projects/$projectId'
-      path: '/projects/$projectId'
-      fullPath: '/projects/$projectId'
-      preLoaderRoute: typeof AuthedProjectsProjectIdRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/organization_/api-keys': {
-      id: '/_authed/organization_/api-keys'
-      path: '/organization/api-keys'
-      fullPath: '/organization/api-keys'
-      preLoaderRoute: typeof AuthedOrganizationApiKeysRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/billing/checkout': {
-      id: '/_authed/billing/checkout'
-      path: '/checkout'
-      fullPath: '/billing/checkout'
-      preLoaderRoute: typeof AuthedBillingCheckoutRouteImport
-      parentRoute: typeof AuthedBillingRoute
-    }
-    '/_admin/admin/requests': {
-      id: '/_admin/admin/requests'
-      path: '/admin/requests'
-      fullPath: '/admin/requests'
-      preLoaderRoute: typeof AdminAdminRequestsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/_admin/admin/invites': {
-      id: '/_admin/admin/invites'
-      path: '/admin/invites'
-      fullPath: '/admin/invites'
-      preLoaderRoute: typeof AdminAdminInvitesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/admin/elevate': {
@@ -858,6 +739,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminElevateRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/invites': {
+      id: '/_admin/admin/invites'
+      path: '/admin/invites'
+      fullPath: '/admin/invites'
+      preLoaderRoute: typeof AdminAdminInvitesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/requests': {
+      id: '/_admin/admin/requests'
+      path: '/admin/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminAdminRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_authed/billing/': {
+      id: '/_authed/billing/'
+      path: '/'
+      fullPath: '/billing/'
+      preLoaderRoute: typeof AuthedBillingIndexRouteImport
+      parentRoute: typeof AuthedBillingRoute
+    }
+    '/_authed/billing/checkout': {
+      id: '/_authed/billing/checkout'
+      path: '/checkout'
+      fullPath: '/billing/checkout'
+      preLoaderRoute: typeof AuthedBillingCheckoutRouteImport
+      parentRoute: typeof AuthedBillingRoute
+    }
+    '/_authed/organization_/api-keys': {
+      id: '/_authed/organization_/api-keys'
+      path: '/organization/api-keys'
+      fullPath: '/organization/api-keys'
+      preLoaderRoute: typeof AuthedOrganizationApiKeysRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/projects/$projectId': {
+      id: '/_authed/projects/$projectId'
+      path: '/projects/$projectId'
+      fullPath: '/projects/$projectId'
+      preLoaderRoute: typeof AuthedProjectsProjectIdRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/vault/recover': {
+      id: '/_authed/vault/recover'
+      path: '/vault/recover'
+      fullPath: '/vault/recover'
+      preLoaderRoute: typeof AuthedVaultRecoverRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/vault/setup': {
+      id: '/_authed/vault/setup'
+      path: '/vault/setup'
+      fullPath: '/vault/setup'
+      preLoaderRoute: typeof AuthedVaultSetupRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/vault/unlock': {
+      id: '/_authed/vault/unlock'
+      path: '/vault/unlock'
+      fullPath: '/vault/unlock'
+      preLoaderRoute: typeof AuthedVaultUnlockRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cli/diff': {
+      id: '/api/cli/diff'
+      path: '/api/cli/diff'
+      fullPath: '/api/cli/diff'
+      preLoaderRoute: typeof ApiCliDiffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cli/init': {
+      id: '/api/cli/init'
+      path: '/api/cli/init'
+      fullPath: '/api/cli/init'
+      preLoaderRoute: typeof ApiCliInitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cli/pull': {
+      id: '/api/cli/pull'
+      path: '/api/cli/pull'
+      fullPath: '/api/cli/pull'
+      preLoaderRoute: typeof ApiCliPullRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cli/push': {
+      id: '/api/cli/push'
+      path: '/api/cli/push'
+      fullPath: '/api/cli/push'
+      preLoaderRoute: typeof ApiCliPushRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cli/share': {
+      id: '/api/cli/share'
+      path: '/api/cli/share'
+      fullPath: '/api/cli/share'
+      preLoaderRoute: typeof ApiCliShareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cli/whoami': {
+      id: '/api/cli/whoami'
+      path: '/api/cli/whoami'
+      fullPath: '/api/cli/whoami'
+      preLoaderRoute: typeof ApiCliWhoamiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/share/$shareId': {
+      id: '/api/share/$shareId'
+      path: '/api/share/$shareId'
+      fullPath: '/api/share/$shareId'
+      preLoaderRoute: typeof ApiShareShareIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authed/projects/$projectId/': {
       id: '/_authed/projects/$projectId/'
       path: '/'
@@ -865,18 +865,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedProjectsProjectIdIndexRouteImport
       parentRoute: typeof AuthedProjectsProjectIdRoute
     }
-    '/_authed/projects/$projectId/settings': {
-      id: '/_authed/projects/$projectId/settings'
-      path: '/settings'
-      fullPath: '/projects/$projectId/settings'
-      preLoaderRoute: typeof AuthedProjectsProjectIdSettingsRouteImport
-      parentRoute: typeof AuthedProjectsProjectIdRoute
-    }
     '/_authed/projects/$projectId/activity': {
       id: '/_authed/projects/$projectId/activity'
       path: '/activity'
       fullPath: '/projects/$projectId/activity'
       preLoaderRoute: typeof AuthedProjectsProjectIdActivityRouteImport
+      parentRoute: typeof AuthedProjectsProjectIdRoute
+    }
+    '/_authed/projects/$projectId/settings': {
+      id: '/_authed/projects/$projectId/settings'
+      path: '/settings'
+      fullPath: '/projects/$projectId/settings'
+      preLoaderRoute: typeof AuthedProjectsProjectIdSettingsRouteImport
       parentRoute: typeof AuthedProjectsProjectIdRoute
     }
   }

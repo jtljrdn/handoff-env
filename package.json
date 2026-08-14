@@ -1,15 +1,15 @@
 {
   "name": "handoff-env",
-  "private": true,
-  "type": "module",
-  "workspaces": ["apps/*", "packages/*"],
-  "packageManager": "bun@1.3.10",
-  "trustedDependencies": ["esbuild", "lightningcss"],
   "devDependencies": {
     "@types/bun": "latest",
     "turbo": "^2.9.6"
   },
   "peerDependencies": {
     "typescript": "^5"
-  }
+  },
+  "packageManager": "bun@1.3.10",
+  "private": true,
+  "trustedDependencies": ["esbuild", "lightningcss"],
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"]
 }

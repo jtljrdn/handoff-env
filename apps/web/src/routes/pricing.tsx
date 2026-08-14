@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Check, Minus, ArrowRight } from 'lucide-react'
 import { GradientField } from '#/components/marketing/GradientField'
-import { SunsetPane } from '#/components/marketing/SunsetPane'
+import { DitherPane } from '#/components/marketing/DitherPane'
 import { TEAM_INCLUDED_SEATS } from '#/lib/billing/plans'
 import { Button } from '#/components/ui/button'
 import { Badge } from '#/components/ui/badge'
@@ -40,11 +40,6 @@ function PricingPage() {
     </main>
   )
 }
-
-// ---------------------------------------------------------------------------
-// Sunset pane: the Team card's shader half. Deliberately off-brand colors so
-// the paid tier reads as its own object on an otherwise blue page.
-// ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
 // Hero + two tiers + cadence toggle
@@ -291,7 +286,7 @@ function TeamCard({ isAnnual }: { isAnnual: boolean }) {
   ]
   return (
     <div className="grid overflow-hidden rounded-2xl shadow-[0_32px_64px_-32px_oklch(0.30_0.06_264/0.4)] ring-1 ring-[var(--h-border)] sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-      <SunsetPane>
+      <DitherPane>
         <div className="flex h-full flex-col p-8">
           <div className="flex items-start justify-between gap-4">
             <p className="font-display text-base font-bold text-white">Team</p>
@@ -336,7 +331,7 @@ function TeamCard({ isAnnual }: { isAnnual: boolean }) {
             <span className="text-xs text-white/70">No card required</span>
           </div>
         </div>
-      </SunsetPane>
+      </DitherPane>
 
       <div className="flex flex-col bg-[var(--h-surface)] p-8">
         <ul className="space-y-3 text-sm text-[var(--h-text-2)]">

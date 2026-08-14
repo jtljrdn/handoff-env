@@ -4,7 +4,7 @@ import { ArrowRight, Check, Lock, RotateCcw } from 'lucide-react'
 import { useMountEffect } from '#/hooks/useMountEffect'
 import { getAuthContextFn } from '#/lib/server-fns/auth'
 import { GradientField } from '#/components/marketing/GradientField'
-import { SunsetPane } from '#/components/marketing/SunsetPane'
+import { DitherPane } from '#/components/marketing/DitherPane'
 import { Button } from '#/components/ui/button'
 import { TOOL_LOGOS } from '#/components/tool-logos.tsx'
 
@@ -880,9 +880,9 @@ function PricingSection() {
             </div>
           </div>
 
-          {/* Team: split sunset card, matching the pricing page */}
+          {/* Team: split dithered card, matching the pricing page */}
           <div className="grid overflow-hidden rounded-2xl shadow-[0_32px_64px_-32px_oklch(0.30_0.06_264/0.4)] ring-1 ring-[var(--h-border)] sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-            <SunsetPane>
+            <DitherPane>
               <div className="flex h-full flex-col p-7">
                 <p className="font-display text-base font-bold text-white">
                   Team
@@ -908,7 +908,7 @@ function PricingSection() {
                   </span>
                 </div>
               </div>
-            </SunsetPane>
+            </DitherPane>
 
             <div className="flex flex-col bg-[var(--h-surface)] p-7">
               <ul className="space-y-2.5 text-sm text-[var(--h-text-2)]">
